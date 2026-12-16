@@ -1,0 +1,49 @@
+# Sprint 2 · Mobilité Montréal — review and verification draft
+
+420-977-VA · Vanier College · Due 20 Dec 2026, 23:59 Montréal time.
+This is a corrected starter package, **not yet a complete submission**. All modifications and new deliverables were AI-assisted; the original instructor material is retained where appropriate. Student must review and be able to explain every layer. See docs/AI_CONTRIBUTIONS.md.
+
+## Quick start (Windows PowerShell)
+Clone or extract the project, open the project folder (the one with src and requirements.txt).
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+```
+On Linux/macOS use python3.12 -m venv .venv and .venv/bin/python instead.
+
+## Local smoke demo ONLY (no accounts needed)
+Do not set real database credentials for this test. Use a new empty directory.
+```powershell
+$env:MOBILITE_DATA_DIR = "$PWD/data/demo"
+$env:MONGODB_URI = ""
+$env:DATABASE_URL = ""
+$env:GCS_BUCKET = ""
+.\.venv\Scripts\python.exe tools/make_demo_fixture.py
+.\.venv\Scripts\python.exe -m src.run_pipeline --sample --drift 2021 2023
+.\.venv\Scripts\python.exe -m src.run_pipeline --drift 2023 2024
+.\.venv\Scripts\python.exe tools/build_demo_notebook.py
+```
+The notebook executes only synthetic data, with a fresh isolated data directory. The notebook output is evidence of local verification, not cloud or actual BIXI. Remove the local demo environment variables before running official data (new terminal is easiest). Do not commit data or .env.
+
+## Official instructor sample (missing)
+Request sprint2_sample_data.zip from Steve Ataky. The instructor README explicitly says src/make_sample_data.py and ground truth are instructor-only; the uploaded ZIP includes neither. Do not use the demo fixture as official sample.
+Extract sample so data/bronze/bixi and data/bronze/weather contain CSV and JSON. Configure a separate sample Atlas database and Neon database/branch. Then execute:
+```bash
+python -m src.run_pipeline --sample --drift 2021 2023
+python -m src.run_pipeline --drift 2023 2024
+```
+Record actual counts for all planted defects from the official sample.
+
+## Real seasons and cloud
+See docs/DEPLOYMENT_STEPS.md for database setup, real downloads, SQL, GCP, and evidence.
+Use separate real-data storage and DB from demo/sample. Never mix sample and real ride records.
+Inspect docs/AUDIT.md for remaining gaps and docs/LIMITATIONS.md for methodological caveats.
+The course brief, roadmap and instructor-only files are intentionally omitted from this public repository; consult the course platform.
+
+## Data/privacy and contribution
+BIXI Montréal open trip data (CC BY 4.0, Ville de Montréal); Open-Meteo historical weather (CC BY 4.0). The supplied categories contain no personal data; if a user ID were added, minimize collection, pseudonymize, restrict access, define retention and consult privacy requirements. No real secrets belong in the repo.
+Original starter: instructor. AI review, patch, regression fixture/tests, demo notebook and documentation: ChatGPT. Student validation, actual data interpretation, and cloud deployment: pending confirmation by student.
+
+## Real data verification revision (16 Dec 2026)
+The classmate's filename-only year detection fix is applied to both discovery and explicit URLs. Nested season paths are already supported. The official BIXI archives downloaded successfully for 2021, 2023 and 2024; raw multi-GB data is not bundled. See docs/REAL_EXECUTION.md and docs/real_evidence for verified counts. Full local execution logs are retained in the private submission package. A dedicated Neon project Mobilite-Montreal was created with the student's approval. Direct TCP is unavailable in the review environment; tools/publish_neon_http.py uses authenticated Neon HTTPS to upload real aggregate marts. It is not a substitute for both required GCP deployments.
