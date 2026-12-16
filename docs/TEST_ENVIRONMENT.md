@@ -1,0 +1,3 @@
+# Local verification environment
+Python 3.12.16; pandas 2.2.3; numpy 2.3.5; scipy 1.17.0; pandera 0.29.0; pyarrow 26.0.1; SQLAlchemy 2.1.10; pytest 9.2.0. Instructor tests: 6 passed, 1 skipped (ground truth not provided). Corrected package: 8 passed, 1 skipped. Anyio plug-in emitted a Pytest deprecation warning unrelated to pipeline output.
+The workspace restricts Jupyter TCP/IPC sockets, so ordinary notebook-kernel startup failed. The in-process notebook execution option executes all cells directly, captures actual stdout, real DataFrame displays and actual matplotlib images. It is not proof of a successful Jupyter kernel session. On your machine run the notebook under Jupyter and verify all cells again.

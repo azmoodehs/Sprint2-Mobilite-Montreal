@@ -1,0 +1,8 @@
+# Architecture decisions — AI-assisted draft for student review
+Instructor diagram: architecture.svg (baseline). Actual proposed data flow: BIXI CSV + Open-Meteo → immutable staged GCS/local raw → MongoDB manifest and weather raw → Pandera adapters and parquet → Neon monthly marts + ops → analysts/ML. VM cron or Cloud Scheduler triggers same Python entrypoint. Mongo run logs and process exit status aid monitoring. The cloud job downloads bucket objects to ephemeral disk; regenerated parquet is not durable there unless separately persisted to a bucket.
+
+1. **Raw files and MongoDB metadata** rather than storing millions of ride documents in MongoDB: cheap original-byte replay; flexible JSON metadata separate from large tabular data.
+2. **Explicit era adapters** rather than guessing headers: fail fast on incompatible schema and avoid convincing but incorrect KPI results.
+3. **Partitioned Parquet** rather than a single transformed CSV: typed timestamps and compressed column scans; monthly isolation; limits memory only if read partition-wise (current code still reads large seasonal data).
+4. **Transactional delete-insert per mart and partition** rather than append-only: reprocessing corrections does not duplicate counts; each table is atomic, but tables are not one all-or-nothing transaction. Annual hourly profile remains at instructor grain.
+5. **One batch entry point for both deployments** rather than two pipelines or an always-running container: same business rules, GCP-managed scheduling for container and simple cron for VM. VM gives persistent disk and direct troubleshooting; container isolation improves reproducibility. The actual operational comparison remains pending.

@@ -1,0 +1,16 @@
+season,mart,rows,rides
+2021,daily_rides,221,5481219
+2021,hourly_profile,24,5481219
+2021,station_day,146197,5481219
+2021,weather_daily,244,
+2021,weather_hourly,5857,
+2023,daily_rides,264,11523690
+2023,hourly_profile,24,11523690
+2023,station_day,177256,11523690
+2023,weather_daily,365,
+2023,weather_hourly,8760,
+2024,daily_rides,366,13028484
+2024,hourly_profile,24,13028484
+2024,station_day,219790,13028484
+2024,weather_daily,366,
+2024,weather_hourly,8784,

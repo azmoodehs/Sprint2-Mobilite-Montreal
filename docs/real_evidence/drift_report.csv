@@ -1,0 +1,19 @@
+ref_season,cur_season,metric,kind,value,detail,flag,computed_at
+2021,2023,schema_era,schema,,['era_b'] -> ['era_c'],changed,2026-12-16T22:25:07.444247+00:00
+2021,2023,is_member_availability,kpi_continuity,-1.0,non-null share 1.00 -> 0.00,broken,2026-12-16T22:25:07.444247+00:00
+2021,2023,start_lat_availability,kpi_continuity,-0.0021250000000000435,non-null share 1.00 -> 1.00,ok,2026-12-16T22:25:07.444247+00:00
+2021,2023,duration_sec_availability,kpi_continuity,-0.005395000000000039,non-null share 1.00 -> 0.99,ok,2026-12-16T22:25:07.444247+00:00
+2021,2023,duration_sec,psi,0.0008770922394413028,median 10.8 -> 10.6 min; KS p=3.7e-13,stable,2026-12-16T22:25:07.444247+00:00
+2021,2023,hour_of_day,psi,0.010012848837194327,peak hour 17 -> 17,stable,2026-12-16T22:25:07.444247+00:00
+2021,2023,start_station_mix,psi,1.8090311410517468,stations 817 -> 922 (keys differ across eras: codes vs names),not_comparable,2026-12-16T22:25:07.444247+00:00
+2021,2023,weekday,psi,0.0007822691494797962,weekend share 0.28 -> 0.27,stable,2026-12-16T22:25:07.444247+00:00
+2021,2023,daily_volume,level,0.7599598448646352,mean rides/day 24802 -> 43650,growth,2026-12-16T22:25:07.444247+00:00
+2023,2024,schema_era,schema,,['era_c'] -> ['era_c'],same,2026-12-16T22:26:25.169870+00:00
+2023,2024,is_member_availability,kpi_continuity,0.0,non-null share 0.00 -> 0.00,ok,2026-12-16T22:26:25.169870+00:00
+2023,2024,start_lat_availability,kpi_continuity,0.003915000000000002,non-null share 1.00 -> 1.00,ok,2026-12-16T22:26:25.169870+00:00
+2023,2024,duration_sec_availability,kpi_continuity,5.500000000002725e-05,non-null share 0.99 -> 0.99,ok,2026-12-16T22:26:25.169870+00:00
+2023,2024,duration_sec,psi,0.0003215714461430792,median 10.6 -> 10.5 min; KS p=0.0039,stable,2026-12-16T22:26:25.169870+00:00
+2023,2024,hour_of_day,psi,0.002342629544586015,peak hour 17 -> 17,stable,2026-12-16T22:26:25.169870+00:00
+2023,2024,start_station_mix,psi,0.10673815298525936,stations 926 -> 1067 (keys differ across eras: codes vs names),moderate,2026-12-16T22:26:25.169870+00:00
+2023,2024,weekday,psi,0.0011373948573576147,weekend share 0.27 -> 0.27,stable,2026-12-16T22:26:25.169870+00:00
+2023,2024,daily_volume,level,-0.1844977592773286,mean rides/day 43650 -> 35597,decline,2026-12-16T22:26:25.169870+00:00

@@ -1,0 +1,4 @@
+file,era,rows_in,unparseable_start_ts,end_before_start,duration_out_of_range,start_latlon_swapped,end_latlon_swapped,start_coords_outside_mtl_nulled,end_coords_outside_mtl_nulled,missing_end_station,duplicates_in_file,rows_out,missing_start_station_dropped
+2021_donnees_ouvertes.csv,era_b,5566351,616,0,84516,0,0,9616,9926,0,0,5481219,
+DonneesOuvertes (1).csv,era_c,11790840,0,0,263265,0,0,45171,52180,65781,50,11523690,3835.0
+DonneesOuvertes (2).csv,era_c,13275326,0,0,245610,0,0,1,11,72413,10,13028484,1222.0
