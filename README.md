@@ -83,3 +83,6 @@ No measured setup time or itemized cloud cost claimed. Runtime comparisons are f
 See [AI contributions](docs/AI_CONTRIBUTIONS.md). Student should be able to explain all code and decisions.
 
 [Final architecture diagram](docs/architecture.svg) · [Pipeline walkthrough](notebooks/pipeline_walkthrough.ipynb) · [Real execution notebook](notebooks/real_execution_evidence.ipynb).
+
+## Final requirement review
+[Final brief/roadmap audit](docs/FINAL_AUDIT.md) · [Drift interpretation and action owners](docs/DRIFT_INTERPRETATION.md). Official sample, independent fresh-clone peer test and automatic KS coverage gaps are disclosed, not represented as completed.
