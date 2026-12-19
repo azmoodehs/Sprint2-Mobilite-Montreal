@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 
 import pandas as pd
-from sqlalchemy import text, inspect
+from sqlalchemy import text, inspect, Float, BigInteger, Boolean
 
 from . import config
 from .silver import read_silver_rides, read_silver_weather, iter_ride_months
@@ -136,9 +136,21 @@ def sync_ops():
             rows.append({k:json.dumps(v, default=str) if isinstance(v,(list,dict)) else v for k,v in row.items()})
         if not rows: continue
         df = pd.DataFrame(rows, columns=columns)
+        # Preserve SQL types even when a whole optional column is NULL (PostgreSQL).
+        numeric = {"schema_registry": ["rows_in", "rows_out"],
+                   "dq_results": ["rows_in", "rows_out", "year", "month",
+                                  "cross_file_duplicates_dropped"]}.get(name, [])
+        types = {}
+        for field in numeric:
+            df[field] = pd.to_numeric(df[field], errors="raise").astype("float64")
+            types[field] = Float()
+        if name == "schema_registry":
+            df["size_bytes"] = pd.to_numeric(df["size_bytes"], errors="raise").astype("Int64")
+            df["processed"] = df["processed"].astype("boolean")
+            types.update(size_bytes=BigInteger(), processed=Boolean())
         table = qualify("ops."+name)
         schema, target = table.split(".") if "." in table else (None, table)
         with eng.begin() as con:
             if inspect(con).has_table(target, schema=schema):
                 con.execute(text(f"DELETE FROM {table}"))
-            df.to_sql(target, con, schema=schema, if_exists="append", index=False, chunksize=500)
+            df.to_sql(target, con, schema=schema, if_exists="append", index=False, chunksize=500, dtype=types)
