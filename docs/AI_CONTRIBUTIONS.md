@@ -6,3 +6,5 @@ Second review: filename year-fix attributed to classmate; AI applied that change
 19 Dec update: AI assistance imported and independently counted actual local Bronze documents in the authorized Atlas project. This import did not rerun the pipeline or fabricate cloud execution evidence.
 
 19 Dec deployment update: AI suggested deployment commands, diagnosed IAM/SQL issues and patched nullable numeric Gold synchronization, designed isolated synthetic gate tests, independently queried Atlas/Neon, and documented evidence. The student executed the actual Cloud Shell/VM/Cloud Run/Scheduler commands and provided terminal outputs. Both paths succeeded and failed intentionally on invalid data as documented; there is no fabricated remote execution. Student should review the project before submission.
+
+Final review: AI created the new original SVG architecture diagram, updated notebook explanatory cells with documented real evidence (existing executed code outputs preserved), and added the experience-based deployment comparison and contribution table. No new notebook execution is claimed for these documentation-only edits.
