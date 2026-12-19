@@ -21,3 +21,30 @@ Student created Cloud Scheduler job `mobilite-etl-schedule` in Montréal with au
 ## Intentional quality-gate failure
 
 Separate job `mobilite-gate-test` reused the built container with a Python command that created a one-row synthetic era-b input with invalid `is_member=5`. It used isolated Atlas database `mobilite_cloud_run_gate`, no Neon secret and no GCS input. Its Cloud Run execution `mobilite-gate-test-z8qtm` failed with exit code 1 as intended (student CLI). Independent Atlas query confirms pipeline `started` at 07:13:40.566 UTC and `failed` at 07:13:40.833 UTC with `error_type: SchemaError`. This is a genuine failure test on synthetic data, not the instructor's official sample. It did not load Gold. The normal scheduled job remained successful and its scheduler was paused.
+
+## Student-provided CLI log excerpts (19 Dec 2026)
+Scheduler configuration excerpt (service account address omitted):
+```text
+httpMethod: POST
+schedule: 04 07 19 12 *
+scheduleTime: '2026-12-19T07:04:00Z'
+state: ENABLED
+timeZone: Etc/UTC
+```
+Cloud Run executions list after timed trigger:
+```text
+JOB: mobilite-etl
+EXECUTION: mobilite-etl-v8q5w
+REGION: northamerica-northeast1
+RUNNING: 0
+COMPLETE: 1 / 1
+CREATED: 2026-12-19 07:04:00 UTC
+RUN BY: mobilite-scheduler@mobilite-montreal.iam.gserviceaccount.com
+```
+Actual separate synthetic gate-test excerpt:
+```text
+Task mobilite-gate-test-z8qtm-task0 failed with exit code: 1 and message: The container exited with an error.
+Executing job failed
+ERROR: (gcloud.run.jobs.execute) The execution failed.
+```
+Atlas independently confirmed SchemaError. The student subsequently confirmed: `Job has been paused.` The excerpts are from the student's CLI reports; formatting/prompt and private account details are omitted.
