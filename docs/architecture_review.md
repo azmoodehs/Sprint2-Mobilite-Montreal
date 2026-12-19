@@ -1,4 +1,4 @@
-# Proposed architecture (AI-assisted, unverified cloud deployment)
+# Architecture (AI-assisted, historical cloud deployments verified)
 
 ```mermaid
 flowchart TD
@@ -20,4 +20,4 @@ flowchart TD
     L --> MON[Logs and failure monitoring]
 ```
 
-Original course SVG remains in architecture.svg. Cloud Run copies staged GCS files to local ephemeral storage; durable silver upload remains pending. Manual raw data staging is required.
+[Architecture.svg](architecture.svg) is a new project-specific diagram of the tested architecture, not a copy of the instructor diagram. Cloud Run copies staged GCS files to local ephemeral storage; durable silver upload remains pending. Manual raw data staging is required.
