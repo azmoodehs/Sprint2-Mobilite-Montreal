@@ -4,3 +4,5 @@ The course permits AI with generated code identified. This archive is an AI-assi
 Second review: filename year-fix attributed to classmate; AI applied that change and implemented bounded-memory monthly spill, monthly Gold aggregation, deterministic cross-partition drift sampling, explicit missing-start cleaning and real-results HTTPS publication. All real outcomes must be verified from logs; no cloud deployment fabricated.
 
 19 Dec update: AI assistance imported and independently counted actual local Bronze documents in the authorized Atlas project. This import did not rerun the pipeline or fabricate cloud execution evidence.
+
+19 Dec deployment update: AI suggested deployment commands, diagnosed IAM/SQL issues and patched nullable numeric Gold synchronization, designed isolated synthetic gate tests, independently queried Atlas/Neon, and documented evidence. The student executed the actual Cloud Shell/VM/Cloud Run/Scheduler commands and provided terminal outputs. Both paths succeeded and failed intentionally on invalid data as documented; there is no fabricated remote execution. Student should review the project before submission.
