@@ -1,3 +1,6 @@
 # Local verification environment
 Python 3.12.16; pandas 2.2.3; numpy 2.3.5; scipy 1.17.0; pandera 0.29.0; pyarrow 26.0.1; SQLAlchemy 2.1.10; pytest 9.2.0. Instructor tests: 6 passed, 1 skipped (ground truth not provided). Corrected package: 8 passed, 1 skipped. Anyio plug-in emitted a Pytest deprecation warning unrelated to pipeline output.
 The workspace restricts Jupyter TCP/IPC sockets, so ordinary notebook-kernel startup failed. The in-process notebook execution option executes all cells directly, captures actual stdout, real DataFrame displays and actual matplotlib images. It is not proof of a successful Jupyter kernel session. On your machine run the notebook under Jupyter and verify all cells again.
+
+## Final student Cloud Shell regression — 19 Dec 2026
+After `git pull --ff-only` advanced the existing checkout to `f426189`, the student ran `python -m pytest -q` in the existing virtual environment. Actual terminal result: `9 passed, 1 skipped, 2 warnings in 23.84s`. Both warnings were NumPy generic timedelta deprecations in the instructor cleaning test, not failures. The one skip is the instructor ground-truth test because the file was not distributed in the reviewed archive. This was a real test of the current updated checkout, not an independent fresh clone or peer check. Subsequent changes only document this result; no pipeline source changed.
