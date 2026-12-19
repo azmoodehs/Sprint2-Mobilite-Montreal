@@ -47,3 +47,6 @@ Original starter: instructor. AI review, patch, regression fixture/tests, demo n
 
 ## Real data verification revision (16 Dec 2026)
 The classmate's filename-only year detection fix is applied to both discovery and explicit URLs. Nested season paths are already supported. The official BIXI archives downloaded successfully for 2021, 2023 and 2024; raw multi-GB data is not bundled. See docs/REAL_EXECUTION.md and docs/real_evidence for verified counts. Full local execution logs are retained in the private submission package. A dedicated Neon project Mobilite-Montreal was created with the student's approval. Direct TCP is unavailable in the review environment; tools/publish_neon_http.py uses authenticated Neon HTTPS to upload real aggregate marts. It is not a substitute for both required GCP deployments.
+
+## Atlas status — 19 Dec 2026
+176 real Bronze documents were imported into Atlas and independently counted. See [real execution record](docs/REAL_EXECUTION.md). This is a transfer of earlier local execution records, not a fresh Atlas-backed pipeline run. GCP deployment remains pending.
