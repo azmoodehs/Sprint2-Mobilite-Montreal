@@ -1,5 +1,5 @@
 # Mobilité Montréal — executive summary
-**For the city's mobility director | Real-data verification, 16 December 2026**
+**For the city's mobility director | Real-data and cloud verification, 19 December 2026**
 
 The proposed monthly pipeline combines BIXI trip files with Montréal hourly weather into daily ride volumes, time-of-day patterns, station activity and weather metrics. It preserves raw data, maps historical formats to one data contract, validates records and creates queryable SQL marts.
 
@@ -7,4 +7,4 @@ The proposed monthly pipeline combines BIXI trip files with Montréal hourly wea
 
 **Drift.** Membership availability breaks in 2023 because the newer source removes the field; the KPI must remain NULL, not zero. Across eras, station identifiers are not directly comparable. In the new format, 2023→2024 duration and hour-of-day PSI are stable, while start-station mix is moderate (PSI 0.107). Annual volumes and daily averages have differing coverage (2021/2023 seasonal vs 2024 full year), so they should not be interpreted as like-for-like growth without aligning months.
 
-**Next decisions.** Obtain stable station identifiers and native ride IDs, request bike type/e-bike flag and station capacity, and validate operational coverage. Official sample data was not supplied in the reviewed package; a synthetic regression fixture was created separately. Atlas and both GCP scheduled deployments are pending authorized accounts. No cloud scheduling or official sample verification is claimed. See the real execution evidence and limitation documents.
+**Next decisions.** Obtain stable station identifiers and native ride IDs, request bike type/e-bike flag and station capacity, and validate operational coverage. Official sample data was not supplied in the reviewed package; a synthetic regression fixture was created separately. Atlas and Neon were subsequently verified during genuine VM/Cron and Cloud Run/Scheduler executions for June 2021. Scheduled repeats retained 791,214 rides and the same Gold counts; isolated invalid-input tests returned exit 1. This is historical deployment evidence, not continuous current-month operation. Official sample ground-truth verification remains outstanding. See the real execution evidence and limitation documents.
