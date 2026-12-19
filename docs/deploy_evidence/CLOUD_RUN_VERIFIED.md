@@ -12,4 +12,8 @@ Independent Atlas query of `mobilite_cloud_run.pipeline_runs`: pipeline started 
 | weather_hourly June 2021 | 720 | — |
 | weather_daily June 2021 | 30 | — |
 
-Counts and sums match the prior VM run. This demonstrates repeatability on the same historical partition, not evidence of all months running in Cloud Run. Cloud Scheduler trigger and intentional Cloud Run failure test are not yet verified. Student ran terminal commands; AI assisted with deployment guidance, diagnostics and independent database verification. No secrets included.
+Counts and sums match the prior VM run. This demonstrates repeatability on the same historical partition, not evidence of all months running in Cloud Run. Cloud Scheduler trigger also verified below. Intentional Cloud Run failure test remains unverified. Student ran terminal commands; AI assisted with deployment guidance, diagnostics and independent database verification. No secrets included.
+
+## Scheduled repeat execution
+
+Student created Cloud Scheduler job `mobilite-etl-schedule` in Montréal with authenticated OAuth invocation using a dedicated service account granted `roles/run.invoker` on this job only. Temporary schedule `04 07 19 12 *` UTC triggered Cloud Run execution `mobilite-etl-v8q5w` at 07:04:00 UTC on 19 Dec 2026, with scheduler service account shown as RUN BY. Student CLI reported 1/1 complete. Independent Atlas records confirm pipeline start 07:04:12 UTC and status `ok` at 07:06:43 UTC (152 seconds), 5,566,351 → 5,481,219 validated rides and 720 weather hours. A subsequent read-only Neon query confirmed all five counts and ride totals in the table above were unchanged after the scheduled run. This is real scheduled-repeat evidence for June 2021, not a production current-month feed. Pause the test schedule after demonstration to prevent accidental future runs. 
