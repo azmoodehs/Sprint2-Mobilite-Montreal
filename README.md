@@ -56,3 +56,30 @@ The classmate's filename-only year detection fix is applied to both discovery an
 - [Cloud Run + Scheduler](docs/deploy_evidence/CLOUD_RUN_VERIFIED.md): successful manual and time-triggered runs, independent Atlas/Neon verification and isolated synthetic failure with exit 1. One historical June 2021 partition was exercised, not a continuous live monthly feed.
 - [Evidence and remaining checks](docs/deploy_evidence/README.md).
 - VM stopped, temporary Scheduler paused after demonstration. Raw data and secrets are not in GitHub. Remaining checks: official sample/ground truth if required, peer fresh-clone verification, measured cost/operational metrics and production automation improvements. Do not claim these are complete.
+
+## Deployment comparison (observed tests)
+
+| Operational question | VM + Cron | Cloud Run + Scheduler |
+|---|---|---|
+| Manual setup | Created VM, SSH, venv, private .env, crontab, GCS access | Secret Manager, service accounts, static outbound IP/NAT, source build, job and scheduler |
+| Change/redeploy | Pull code and rerun with venv; fixed a SQL typing error during testing | Build a new image and deploy Job; resolved source-build IAM 403 |
+| Observed scheduled runtime | 229.5 s | 152 s (also 257.5 s manual) |
+| Idle resources | VM stopped; retained disk and bucket may cost | Scheduler paused; NAT, reserved IP, registry and bucket may cost; no idle job compute |
+| Secrets | .env with mode 600, not in Git | Secret Manager, job-scoped service account access |
+| Failure detection | Cron log exit 1 and Atlas SchemaError record | Failed Cloud Run execution exit 1 and Atlas SchemaError record |
+| Host Python upgrades | VM Python/venv can change; pin and retest dependencies | Python 3.12 image isolates host runtime; rebuild/retest image for upgrades |
+
+No measured setup time or itemized cloud cost claimed. Runtime comparisons are from one historical partition each; caching and infrastructure differ. See [actual evidence](docs/deploy_evidence/README.md).
+
+## Contributions
+
+| Contributor | Work |
+|---|---|
+| Somayeh Azmoodeh (student) | Supplied assignment, configured accounts and cloud resources, ran the VM and Cloud Run deployment and scheduled/gate tests, supplied actual terminal outcomes. |
+| Instructor | Original starter and course requirements. |
+| Classmate | Suggested direct BIXI download and filename-only year detection correction. |
+| ChatGPT (AI assistant) | Reviewed and modified pipeline, created regression fixtures and notebooks, assisted troubleshooting and deployment commands, independently queried databases, drafted documentation and original architecture diagram. |
+
+See [AI contributions](docs/AI_CONTRIBUTIONS.md). Student should be able to explain all code and decisions.
+
+[Final architecture diagram](docs/architecture.svg) · [Pipeline walkthrough](notebooks/pipeline_walkthrough.ipynb) · [Real execution notebook](notebooks/real_execution_evidence.ipynb).
